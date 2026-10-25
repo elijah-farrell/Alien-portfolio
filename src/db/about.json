@@ -1,18 +1,24 @@
 {
-	"name": "Elijah Farrell",
-	"description": "I'm based in Northern New York. My journey began at Jefferson Community College, where I earned my A.S. in Computer Science, and continued at SUNY Polytechnic Institute, where I graduated Magna Cum Laude with a B.S. in Computer Science and a 3.88 GPA. I enjoy solving problems, debugging code, optimizing algorithms, and building systems from the ground up. My academic background gave me a strong foundation in both theory and practical development, which I've applied through research and collaborative projects.\n\nI'm open to opportunities in software development, data analysis, IT, and other roles that encourage growth and continuous learning. Outside of work, I enjoy hiking in the Adirondacks, playing video games, and watching sports with friends. These activities help me stay curious, creative, and balanced.",
+	"name": "Your Name",
+	"description": "Write a short introduction here: where you're based, what you studied, and what kind of work you enjoy. Mention the problems you like solving and the skills you've built through school, jobs, or personal projects.\n\nUse a second paragraph to say what opportunities you're looking for and a little about your life outside of work, such as hobbies or interests that show who you are.",
 	"links": [
 		{
 			"title": "E-Mail",
-			"value": "farrellelijah@outlook.com",
-			"ref": "mailto:farrellelijah@outlook.com",
+			"value": "you@example.com",
+			"ref": "mailto:you@example.com",
 			"icon-path": "assets/icons/mail.svg"
 		},
 		{
 			"title": "GitHub",
-			"value": "elijah-farrell",
-			"ref": "https://github.com/elijah-farrell",
+			"value": "your-username",
+			"ref": "https://github.com/your-username",
 			"icon-path": "assets/icons/github.svg"
+		},
+		{
+			"title": "LinkedIn",
+			"value": "your-profile",
+			"ref": "https://www.linkedin.com/in/your-profile",
+			"icon-path": "assets/icons/linkedin.svg"
 		}
 	]
 }

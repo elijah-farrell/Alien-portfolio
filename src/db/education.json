@@ -3,36 +3,37 @@
 		"level": "Undergraduate",
 		"degree": "Bachelor of Science",
 		"majors": [
-			"Computer Science"
+			"Your Major"
 		],
-		"minors": [],
-		"institution": "SUNY Polytechnic Institute",
-		"location": "Utica, NY",
+		"minors": [
+			"Your Minor"
+		],
+		"institution": "University Name",
+		"location": "City, ST",
 		"from": "2023",
-		"to": "May 2025",
+		"to": "2025",
 		"status": "graduated",
-		"gpa": "3.88",
+		"gpa": "4.00",
 		"bullet-points": [
-			"Magna Cum Laude",
-			"B.S. Computer Science"
+			"Honor or award",
+			"Relevant highlight"
 		]
 	},
 	{
 		"level": "Undergraduate",
 		"degree": "Associate of Science",
 		"majors": [
-			"Computer Science"
+			"Your Major"
 		],
 		"minors": [],
-		"institution": "Jefferson Community College",
-		"location": "Watertown, NY",
+		"institution": "College Name",
+		"location": "City, ST",
 		"from": "2021",
 		"to": "2023",
 		"status": "graduated",
 		"gpa": "",
 		"bullet-points": [
-			"A.S. in Computer Science",
-			"Transferred to SUNY Polytechnic Institute"
+			"Relevant highlight"
 		]
 	},
 	{
@@ -40,14 +41,14 @@
 		"degree": "High School Diploma",
 		"majors": [],
 		"minors": [],
-		"institution": "Indian River High School",
-		"location": "Philadelphia, NY",
+		"institution": "High School Name",
+		"location": "City, ST",
 		"from": "2017",
 		"to": "2021",
 		"status": "graduated",
 		"gpa": "",
 		"bullet-points": [
-			"Advanced Regents Diploma"
+			"Relevant highlight"
 		]
 	}
 ]

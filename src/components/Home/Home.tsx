@@ -2,8 +2,9 @@ import React from 'react';
 import { Zoom } from '@mui/material';
 import TabTitle from '../TabTitle';
 import { useStyles } from '../../theme';
+import about from '../../db/about.json';
 
-const NAME = 'Elijah Farrell';
+const NAME: string = about.name;
 
 export const Home: React.FC = (): JSX.Element => {
 	const classes: any = useStyles();
