@@ -12,10 +12,6 @@
 		"to": "/projects"
 	},
 	{
-		"name": "about",
-		"to": "/about"
-	},
-	{
 		"name": "contact",
 		"to": "/contact"
 	}

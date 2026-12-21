@@ -3,7 +3,6 @@ import Navbar from './Navbar';
 import Home from './Home';
 import Services from './Services';
 import Projects from './Projects';
-import About from './About';
 import Contact from './Contact';
 import NotFound from './404';
 import Footer from './Footer';
@@ -16,7 +15,6 @@ export {
 	Home,
 	Services,
 	Projects,
-	About,
 	Contact,
 	NotFound,
 	Footer,

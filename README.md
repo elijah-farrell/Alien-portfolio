@@ -5,10 +5,10 @@
 </div>
 
 ## Description
-A retro, sci-fi themed portfolio website template for freelancers and small businesses: a home page, services, projects, an about page with your skills, and a contact page. All personal content lives in a few JSON files, so you can make it your own without touching the components.
+A retro, sci-fi themed portfolio website template for freelancers and small businesses: a home page, services, projects, and a contact page with a step-by-step message form and a short intro about you. All personal content lives in a few JSON files, so you can make it your own without touching the components.
 
 ## Style
-The scanlines and flickering provide the illusion that the website is being displayed on a retro cathode-ray tube monitor. The royal purple, violet, black, and white palette is influenced by the appearances of many command lines. The font, transitions, and animations are meant to convey a style akin to that of a video game; the background particles liven the video game style by achieving an outer space effect.
+The scanlines and flickering provide the illusion that the website is being displayed on a retro cathode-ray tube monitor. The royal purple, violet, black, and white palette is influenced by the appearances of many command lines. The font, transitions, and animations are meant to convey a style akin to that of a video game; the background particles liven the video game style by achieving an outer space effect. Visitors can switch between color themes (violet, phosphor green, amber, ice blue, rose) from the swatches in the top right of the navbar; their choice is remembered.
 
 ## Running locally
 Requires [Node.js](https://nodejs.org/) (LTS recommended).
@@ -27,15 +27,14 @@ To create a production build in `build/`, run `npm run build`.
 ## Making it yours
 | What | Where |
 | --- | --- |
-| Name, tagline, bio, contact message, contact links | `src/db/about.json` (the name is also used on the home page, navbar, and footer) |
-| Services | `src/db/services.json` |
+| Name, tagline, bio, contact intro, booking link, contact links | `src/db/about.json` (set `booking` to `""` to hide the "Book a call" link) |
+| Services | `src/db/services.json` (their titles also feed the typing line on the home page and the contact form's topic options) |
 | Projects | `src/db/projects.json` |
-| Skills (shown on the About page) | `src/db/skills.json` |
 | Navbar logo | `src/assets/images/logo.png` |
-| Profile picture (About page) | `src/assets/images/alien.png` |
+| Profile picture (Contact page) | `src/assets/images/alien.png` |
 | Browser tab title & description | `public/index.html`, `public/manifest.json` |
 | Navigation links | `src/components/Navbar/routes.json` |
-| Colors | `src/theme/colors.ts` |
+| Color themes | `src/theme/palettes.ts` (the first palette is the default; keep only one to hide the switcher) |
 
 Available service icons for `services.json`: `web`, `support`, `network`, `cloud`, `security`, `code`, `devices`, `data`, `design`, `repair`, `settings`.
 

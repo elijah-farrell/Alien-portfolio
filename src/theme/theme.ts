@@ -1,15 +1,17 @@
 import { createTheme, Theme } from '@mui/material/styles';
 import { colors } from './colors';
+import { Palette } from './palettes';
 
-export const theme: Theme = createTheme({
+/** MUI needs real color values (not CSS variables), so its theme is rebuilt per palette */
+export const createAppTheme = (palette: Palette): Theme => createTheme({
 	palette: {
 		mode: 'dark',
 		primary: {
-			main: colors.Accent
+			main: palette.accent
 		},
 		background: {
-			default: colors.Background,
-			paper: colors.Background
+			default: palette.background,
+			paper: palette.background
 		},
 		text: {
 			primary: colors.White

@@ -20,6 +20,15 @@ const fillOnHover = {
 	}
 };
 
+/** Small uppercase monospace text for labels, chips and counters */
+const monoLabel = {
+	fontFamily: 'monospace',
+	fontSize: '0.72rem',
+	letterSpacing: '0.2em',
+	textTransform: 'uppercase' as const,
+	lineHeight: 1.4
+};
+
 export const useStyles: any = makeStyles(() => ({
 
 	/*** Navbar ***/
@@ -27,16 +36,63 @@ export const useStyles: any = makeStyles(() => ({
 	navbar: {
 		boxShadow: 'none !important',
 		transition: 'all 0.3s ease-out 0s !important',
-		padding: '1rem 2rem !important'
+		padding: '1rem 2rem !important',
+		'@media (max-width: 420px)': {
+			padding: '1rem 0.25rem !important'
+		}
 	},
 	brand: {
-		height: '3em !important'
+		height: '3em !important',
+		'@media (max-width: 360px)': {
+			height: '2.5em !important'
+		}
+	},
+	brandLink: {
+		'@media (max-width: 360px)': {
+			marginRight: '0.5rem !important'
+		}
+	},
+	// Sits between the logo and the menu button on phones, at the far right on desktop
+	paletteSwitcher: {
+		display: 'flex',
+		alignItems: 'center',
+		gap: '0.6rem',
+		marginLeft: 'auto',
+		marginRight: '0.75rem',
+		'@media (max-width: 360px)': {
+			gap: '0.45rem',
+			marginRight: '0.4rem'
+		},
+		'@media (min-width: 992px)': {
+			order: 3,
+			marginLeft: '1rem',
+			marginRight: 0
+		}
+	},
+	paletteSwatch: {
+		width: '14px',
+		height: '14px',
+		padding: 0,
+		border: '2px solid rgba(0, 0, 0, 0.55)',
+		borderRadius: 0,
+		outline: '2px solid transparent',
+		outlineOffset: '3px',
+		transition: 'transform 0.15s ease, outline-color 0.15s ease',
+		'&:hover': {
+			transform: 'scale(1.25)'
+		},
+		'&[aria-pressed="true"], &:focus-visible': {
+			outlineColor: 'currentColor'
+		}
 	},
 	navbarToggler: {
 		position: 'relative',
 		margin: 'auto 0',
 		borderColor: colors.Transparent,
 		backgroundColor: colors.Transparent,
+		'@media (max-width: 360px)': {
+			padding: '0.25rem 0.4rem !important'
+		},
 		'&:focus, &:active': {
 			outline: '0 !important',
 			boxShadow: 'none !important'
@@ -87,26 +143,34 @@ export const useStyles: any = makeStyles(() => ({
 		padding: '0 clamp(1rem, 4vw, 3rem) 3rem',
 		boxSizing: 'border-box'
 	},
+	pageHeader: {
+		textAlign: 'center',
+		padding: '30px 0 0',
+		marginBottom: '2.75rem'
+	},
+	pageChip: {
+		...monoLabel,
+		display: 'inline-block',
+		padding: '0.35rem 0.85rem',
+		border: `1px solid ${colors.AccentLine}`,
+		borderRadius: '999px',
+		backgroundColor: colors.Panel,
+		color: colors.Accent,
+		'& b': {
+			color: colors.White
+		}
+	},
 	pageTitle: {
 		color: colors.Accent,
 		fontFamily: 'press-start !important',
-		textAlign: 'center',
 		textTransform: 'lowercase',
-		padding: '30px 0 1rem'
+		lineHeight: '1.3 !important',
+		margin: '1.25rem 0 1rem !important'
 	},
 	pageIntro: {
 		maxWidth: '640px',
-		margin: '0 auto 2.5rem !important',
-		textAlign: 'center',
+		margin: '0 auto !important',
 		lineHeight: '1.8 !important'
-	},
-	sectionTitle: {
-		color: colors.Accent,
-		fontFamily: 'press-start !important',
-		fontSize: '1rem !important',
-		textTransform: 'lowercase',
-		textAlign: 'center',
-		margin: '3rem 0 1.5rem !important'
 	},
 	cardGrid: {
 		display: 'grid',
@@ -131,27 +195,59 @@ export const useStyles: any = makeStyles(() => ({
 		color: colors.Accent,
 		fontSize: '2.25rem !important'
 	},
+	panel: {
+		border: `2px solid ${colors.Accent}`,
+		backgroundColor: colors.Panel,
+		padding: 'clamp(1.25rem, 4vw, 2rem)'
+	},
 	callToAction: {
 		textAlign: 'center',
 		marginTop: '3.5rem',
 		'& > p': {
-			marginBottom: '1.25rem !important'
+			marginBottom: '1.5rem !important'
 		}
 	},
-	ctaButton: {
-		...fillOnHover,
-		display: 'inline-block',
+	// Solid pixel button with a hard offset shadow; the page's main action
+	ctaPrimary: {
+		display: 'inline-flex',
+		alignItems: 'center',
+		gap: '0.75rem',
 		fontFamily: 'press-start',
 		fontSize: '0.85rem',
+		lineHeight: 1.4,
 		textTransform: 'lowercase',
 		textDecoration: 'none',
-		color: colors.Accent,
-		border: `2px solid ${colors.Accent}`,
-		padding: '0.85rem 1.25rem',
-		'&:hover, &:focus-visible, &:active': {
+		color: colors.Black,
+		backgroundColor: colors.Accent,
+		border: 'none',
+		padding: '1.05rem 1.6rem',
+		boxShadow: `5px 5px 0 ${colors.AccentDeep}`,
+		transition: 'transform 0.15s ease, box-shadow 0.15s ease',
+		'&:hover, &:focus-visible': {
 			color: colors.Black,
-			textDecoration: 'none'
+			textDecoration: 'none',
+			transform: 'translate(-2px, -2px)',
+			boxShadow: `7px 7px 0 ${colors.AccentDeep}, 0 0 28px ${colors.AccentGlow}`
+		},
+		'&:focus-visible': {
+			outline: `2px solid ${colors.White}`,
+			outlineOffset: '6px'
+		},
+		'&:hover $ctaArrow, &:focus-visible $ctaArrow': {
+			transform: 'translateX(4px)'
+		},
+		'&:active': {
+			transform: 'translate(3px, 3px)',
+			boxShadow: `2px 2px 0 ${colors.AccentDeep}`
 		}
+	},
+	ctaArrow: {
+		fontSize: '1.15em !important',
+		transition: 'transform 0.2s ease'
+	},
+	ctaBlock: {
+		width: '100%',
+		justifyContent: 'center'
 	},
 
 	/*** Home ***/
@@ -160,19 +256,34 @@ export const useStyles: any = makeStyles(() => ({
 		minHeight: '75vh',
 		display: 'flex'
 	},
-	homeTagline: {
-		margin: '1.5rem 0 2.5rem !important',
-		color: `${colors.White} !important`,
-		lineHeight: '1.8 !important'
+	homeTerminal: {
+		fontFamily: 'press-start',
+		fontSize: 'clamp(0.75rem, 2.6vw, 1rem)',
+		lineHeight: 1.6,
+		minHeight: '1.6em',
+		color: colors.White,
+		margin: '1.5rem 0 2.75rem'
 	},
-	homeActions: {
-		display: 'flex',
-		flexWrap: 'wrap',
-		justifyContent: 'center',
-		gap: '1rem'
+	homePrompt: {
+		color: colors.Accent,
+		marginRight: '0.6em'
+	},
+	cursor: {
+		display: 'inline-block',
+		width: '0.6em',
+		height: '1em',
+		marginLeft: '0.15em',
+		verticalAlign: '-0.1em',
+		backgroundColor: colors.Accent,
+		animation: '$blink 1s steps(1) infinite'
+	},
+	'@keyframes blink': {
+		'50%': {
+			opacity: 0
+		}
 	},
 
-	/*** Cards: items & tags ***/
+	/*** Projects ***/
 
 	itemHeader: {
 		fontFamily: 'press-start !important',
@@ -180,14 +291,14 @@ export const useStyles: any = makeStyles(() => ({
 		lineHeight: '1.5 !important',
 		color: colors.White
 	},
-	skillTags: {
+	projectTags: {
 		display: 'flex',
 		flexWrap: 'wrap',
 		gap: '0.5rem',
 		marginTop: 'auto',
 		paddingTop: '0.5rem'
 	},
-	skillTag: {
+	projectTag: {
 		display: 'inline-flex',
 		alignItems: 'center',
 		justifyContent: 'center',
@@ -232,21 +343,27 @@ export const useStyles: any = makeStyles(() => ({
 			borderColor: colors.AccentDeep
 		}
 	},
-	projectLinkIconButton: {
+	iconButton: {
 		display: 'inline-flex',
 		alignItems: 'center',
 		justifyContent: 'center',
-		width: '2rem',
-		height: '2rem',
-		padding: '0.35rem',
+		width: '2.25rem',
+		height: '2.25rem',
+		padding: '0.4rem',
 		border: `1px solid ${colors.Accent}`,
 		borderRadius: '4px',
 		backgroundColor: colors.Panel,
-		transition: 'background-color 0.2s ease, border-color 0.2s ease',
-		'&:hover': {
+		transition: 'background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease',
+		'&:hover, &:focus-visible': {
 			backgroundColor: colors.AccentWash,
-			borderColor: colors.AccentDeep
+			borderColor: colors.AccentDeep,
+			boxShadow: `0 0 12px ${colors.AccentGlow}`
 		}
+	},
+	iconButtonImage: {
+		display: 'block',
+		width: '1.15rem',
+		height: '1.15rem'
 	},
 	projectLinkIconMui: {
 		color: colors.Accent,
@@ -258,52 +375,204 @@ export const useStyles: any = makeStyles(() => ({
 		color: colors.Accent,
 		lineHeight: 1
 	},
-	projectGithubIcon: {
-		display: 'block',
-		width: '1.15rem',
-		height: '1.15rem'
-	},
 	bulletPoint: {
 		display: 'flex'
 	},
 
-	/*** About ***/
-
-	aboutBox: {
-		textAlign: 'center'
-	},
-	avatar: {
-		height: 'min(40vmin, 260px) !important',
-		width: 'min(40vmin, 260px) !important',
-		margin: '2.5vh auto'
-	},
-	aboutDescriptionBox: {
-		maxWidth: '720px',
-		margin: '0 auto',
-		padding: '1.5rem',
-		textAlign: 'left',
-		whiteSpace: 'pre-line',
-		lineHeight: 1.8,
-		border: `3px solid ${colors.Accent}`,
-		borderRadius: '10px',
-		backgroundColor: colors.Panel
-	},
-
 	/*** Contact ***/
 
-	linksList: {
-		width: 'fit-content',
-		maxWidth: '100%',
-		margin: '2.5rem auto 0 !important',
-		padding: '0.5rem 1rem !important',
-		border: `3px solid ${colors.Accent}`,
-		borderRadius: '10px',
-		backgroundColor: colors.Panel
+	contactGrid: {
+		display: 'grid',
+		gap: '2rem',
+		alignItems: 'start',
+		'@media (min-width: 900px)': {
+			gridTemplateColumns: 'minmax(0, 0.85fr) minmax(0, 1.15fr)'
+		}
 	},
-	linkIcon: {
+	// The form comes first in the page (and on phones); on desktop the alien card sits to its left
+	contactMain: {
+		'@media (min-width: 900px)': {
+			gridColumn: 2,
+			gridRow: 1
+		}
+	},
+	contactAbout: {
+		textAlign: 'center',
+		'@media (min-width: 900px)': {
+			gridColumn: 1,
+			gridRow: 1
+		}
+	},
+	contactAvatar: {
+		width: '150px !important',
+		height: '150px !important',
+		margin: '0.5rem auto 0',
+		boxShadow: `0 0 0 2px ${colors.Accent}, 0 0 36px ${colors.AccentGlow}`,
+		animation: '$float 6s ease-in-out infinite'
+	},
+	'@keyframes float': {
+		'0%, 100%': {
+			transform: 'translateY(-5px)'
+		},
+		'50%': {
+			transform: 'translateY(5px)'
+		}
+	},
+	contactName: {
+		fontSize: '1.1rem !important',
+		padding: '1.5rem 0 1rem !important'
+	},
+	contactBio: {
+		textAlign: 'left',
+		whiteSpace: 'pre-line',
+		fontSize: '0.68rem !important',
+		lineHeight: '1.9 !important'
+	},
+	contactLinks: {
 		display: 'flex',
-		height: 'inherit',
-		width: 'inherit'
+		justifyContent: 'center',
+		gap: '0.75rem',
+		marginTop: '1.5rem'
+	},
+	contactAside: {
+		fontFamily: 'monospace !important',
+		fontSize: '0.85rem !important',
+		textAlign: 'center',
+		color: 'rgba(255, 255, 255, 0.7)',
+		margin: '1.75rem 0 0 !important',
+		'& a': {
+			color: colors.Accent,
+			fontWeight: 700,
+			textDecoration: 'none',
+			borderBottom: `1px solid ${colors.AccentLine}`,
+			transition: 'border-color 0.2s ease'
+		},
+		'& a:hover, & a:focus-visible': {
+			color: colors.Accent,
+			borderBottomColor: colors.Accent
+		}
+	},
+	formTop: {
+		display: 'flex',
+		alignItems: 'center',
+		justifyContent: 'space-between',
+		marginBottom: '1.75rem'
+	},
+	progress: {
+		display: 'flex',
+		alignItems: 'center',
+		gap: '6px'
+	},
+	progressStep: {
+		width: '8px',
+		height: '6px',
+		backgroundColor: colors.Accent,
+		opacity: 0.3,
+		transition: 'width 0.3s ease, opacity 0.3s ease'
+	},
+	progressStepOn: {
+		width: '30px',
+		opacity: 1
+	},
+	monoLabel: {
+		...monoLabel,
+		color: colors.Accent
+	},
+	formStep: {
+		animation: '$stepIn 0.35s ease-out'
+	},
+	'@keyframes stepIn': {
+		from: {
+			opacity: 0,
+			transform: 'translateX(12px)'
+		},
+		to: {
+			opacity: 1,
+			transform: 'none'
+		}
+	},
+	fieldLabel: {
+		...monoLabel,
+		display: 'block',
+		color: colors.Accent,
+		marginBottom: '0.75rem'
+	},
+	field: {
+		display: 'block',
+		width: '100%',
+		boxSizing: 'border-box',
+		padding: '0.95rem 1rem',
+		fontFamily: 'press-start',
+		fontSize: '0.75rem',
+		lineHeight: 1.7,
+		color: colors.White,
+		backgroundColor: 'rgba(0, 0, 0, 0.35)',
+		border: `2px solid ${colors.AccentLine}`,
+		borderRadius: 0,
+		outline: 'none',
+		resize: 'vertical',
+		transition: 'border-color 0.2s ease, box-shadow 0.2s ease',
+		'&::placeholder': {
+			color: 'rgba(255, 255, 255, 0.35)'
+		},
+		'&:focus': {
+			borderColor: colors.Accent,
+			boxShadow: `0 0 16px ${colors.AccentGlow}`
+		}
+	},
+	topicGrid: {
+		display: 'flex',
+		flexWrap: 'wrap',
+		gap: '0.6rem'
+	},
+	topicOption: {
+		padding: '0.6rem 0.9rem',
+		fontFamily: 'monospace',
+		fontSize: '0.8rem',
+		color: colors.White,
+		backgroundColor: 'rgba(0, 0, 0, 0.35)',
+		border: `1px solid ${colors.AccentLine}`,
+		transition: 'background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease',
+		'&:hover, &:focus-visible': {
+			borderColor: colors.Accent,
+			backgroundColor: colors.AccentWash,
+			outline: 'none'
+		},
+		'&[aria-pressed="true"]': {
+			color: colors.Black,
+			backgroundColor: colors.Accent,
+			borderColor: colors.Accent
+		}
+	},
+	fieldError: {
+		...monoLabel,
+		color: colors.AccentSoft,
+		margin: '0.85rem 0 0 !important'
+	},
+	formActions: {
+		display: 'flex',
+		flexDirection: 'column',
+		alignItems: 'center',
+		gap: '1rem',
+		marginTop: '1.75rem'
+	},
+	textAction: {
+		...monoLabel,
+		color: colors.Accent,
+		background: 'none',
+		border: 'none',
+		padding: '0.25rem',
+		opacity: 0.8,
+		'&:hover, &:focus-visible': {
+			opacity: 1,
+			textDecoration: 'underline'
+		}
+	},
+	formDone: {
+		textAlign: 'center',
+		'& > p': {
+			marginBottom: '1.25rem !important'
+		}
 	},
 
 	/*** Footer ***/
@@ -392,27 +661,5 @@ export const useStyles: any = makeStyles(() => ({
 		fontSize: '0.75rem !important',
 		lineHeight: '1.7 !important',
 		color: colors.White
-	},
-	center: {
-		textAlign: 'center',
-		marginBottom: '3vh'
-	},
-	textButton: {
-		display: 'inline-block',
-		backgroundColor: colors.Transparent,
-		backgroundImage: `linear-gradient(${colors.Accent} 0 0)`,
-		backgroundPosition: '0 100%',
-		backgroundSize: '0 2px',
-		backgroundRepeat: 'no-repeat',
-		transition: 'background-size 0.3s',
-		'&:hover': {
-			color: colors.Accent,
-			backgroundSize: '100% 2px'
-		},
-		'&:active': {
-			color: colors.AccentDeep,
-			backgroundSize: '100% 2px',
-			backgroundImage: `linear-gradient(${colors.AccentDeep} 0 0)`
-		}
 	}
 }));

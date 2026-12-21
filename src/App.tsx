@@ -1,20 +1,19 @@
 import React from 'react';
 import { HelmetProvider } from 'react-helmet-async';
-import { ThemeProvider } from '@mui/material';
 import { Router, Footer, Particles, ScrollBar } from './components';
-import { theme } from './theme';
+import { PaletteProvider } from './theme';
 import './App.css';
 import 'bootstrap/dist/css/bootstrap.min.css';
 
 const App: React.FC = (): JSX.Element => {
 	return (
 		<HelmetProvider>
-			<ThemeProvider theme={theme}>
+			<PaletteProvider>
 				<Router />
 				<Footer />
 				<Particles />
 				<ScrollBar />
-			</ThemeProvider>
+			</PaletteProvider>
 		</HelmetProvider>
 	);
 };

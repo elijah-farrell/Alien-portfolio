@@ -2,6 +2,7 @@ import React from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { Navbar as NavigationBar, Nav, Container } from 'react-bootstrap';
 import { useStyles } from '../../theme';
+import { PaletteSwitcher } from './PaletteSwitcher';
 import routes from './routes.json';
 import brand from '../../assets/images/logo.png';
 import about from '../../db/about.json';
@@ -12,9 +13,10 @@ export const Navbar: React.FC = (): JSX.Element => {
 	return (
 		<NavigationBar className={classes.navbar} expand='lg' collapseOnSelect>
 			<Container>
-				<NavigationBar.Brand as={Link} to='/'>
-					<img className={classes.brand} src={brand} alt={about.name} />
+				<NavigationBar.Brand className={classes.brandLink} as={Link} to='/'>
+					<img className={`${classes.brand} palette-image`} src={brand} alt={about.name} />
 				</NavigationBar.Brand>
+				<PaletteSwitcher />
 				<NavigationBar.Toggle className={classes.navbarToggler} aria-controls='basic-navbar-nav'>
 					<span></span>
 					<span></span>

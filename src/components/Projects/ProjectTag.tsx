@@ -7,7 +7,7 @@ interface Props {
 
 const MAGNETIC_STRENGTH = 0.35;
 
-export const SkillTag: React.FC<Props> = ({ label }: Props): JSX.Element => {
+export const ProjectTag: React.FC<Props> = ({ label }: Props): JSX.Element => {
 	const classes: any = useStyles();
 	const tagRef = useRef<HTMLSpanElement>(null);
 
@@ -36,7 +36,7 @@ export const SkillTag: React.FC<Props> = ({ label }: Props): JSX.Element => {
 	return (
 		<span
 			ref={tagRef}
-			className={classes.skillTag}
+			className={classes.projectTag}
 			onMouseMove={handleMouseMove}
 			onMouseLeave={handleMouseLeave}
 		>

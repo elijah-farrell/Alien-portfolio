@@ -2,6 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Typography, Zoom } from '@mui/material';
 import { SvgIconComponent } from '@mui/icons-material';
+import ArrowForwardIcon from '@mui/icons-material/ArrowForward';
 import LanguageIcon from '@mui/icons-material/Language';
 import SupportAgentIcon from '@mui/icons-material/SupportAgent';
 import RouterIcon from '@mui/icons-material/Router';
@@ -14,6 +15,7 @@ import BrushIcon from '@mui/icons-material/Brush';
 import BuildIcon from '@mui/icons-material/Build';
 import SettingsIcon from '@mui/icons-material/Settings';
 import TabTitle from '../TabTitle';
+import PageHeader from '../PageHeader';
 import BulletedList from '../BulletedList';
 import { useStyles } from '../../theme';
 import services from '../../db/services.json';
@@ -35,19 +37,13 @@ const icons: Record<string, SvgIconComponent> = {
 
 export const Services: React.FC = (): JSX.Element => {
 	const classes: any = useStyles();
-	const title: string = 'Services';
 	const transitionDelay: number = 50;
 
 	return (
 		<>
-			<TabTitle title={title} />
+			<TabTitle title='Services' />
 			<div className={classes.page}>
-				<Typography className={classes.pageTitle} variant='h4' component='h1'>
-					{title}
-				</Typography>
-				<Typography className={`${classes.bodyText} ${classes.pageIntro}`}>
-					What I can help you with.
-				</Typography>
+				<PageHeader title='Services' intro='What I can help you with.' />
 				<div className={classes.cardGrid}>
 					{services.map((service: any, sIndex: number) => {
 						const Icon: SvgIconComponent = icons[service.icon] || SettingsIcon;
@@ -69,7 +65,10 @@ export const Services: React.FC = (): JSX.Element => {
 				</div>
 				<div className={classes.callToAction}>
 					<Typography className={classes.bodyText}>Need something that isn&apos;t listed?</Typography>
-					<Link className={classes.ctaButton} to='/contact'>get in touch</Link>
+					<Link className={classes.ctaPrimary} to='/contact'>
+						get in touch
+						<ArrowForwardIcon className={classes.ctaArrow} />
+					</Link>
 				</div>
 			</div>
 		</>

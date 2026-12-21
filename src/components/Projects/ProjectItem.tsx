@@ -1,7 +1,7 @@
 import React from 'react';
 import { Typography, Link, Tooltip, Box } from '@mui/material';
 import OpenInNewIcon from '@mui/icons-material/OpenInNew';
-import { SkillTag } from '../Skills/SkillTag';
+import { ProjectTag } from './ProjectTag';
 import { useStyles } from '../../theme';
 import githubIcon from '../../assets/icons/github.svg';
 
@@ -43,19 +43,19 @@ export const ProjectItem: React.FC<Props> = (props: Props): JSX.Element => {
 								target='_blank'
 								rel='noreferrer'
 								underline='none'
-								className={classes.projectLinkIconButton}
+								className={classes.iconButton}
 								aria-label='GitHub repository'
 							>
-								<img className={classes.projectGithubIcon} src={githubIcon} alt='' />
+								<img className={classes.iconButtonImage} src={githubIcon} alt='' />
 							</Link>
 						</Tooltip>
 					)}
 				</Box>
 			)}
 			{tags.length > 0 && (
-				<Box className={classes.skillTags}>
+				<Box className={classes.projectTags}>
 					{tags.map((tag: string, tIndex: number) => (
-						<SkillTag key={tIndex} label={tag} />
+						<ProjectTag key={tIndex} label={tag} />
 					))}
 				</Box>
 			)}

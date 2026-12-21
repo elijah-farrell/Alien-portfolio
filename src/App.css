@@ -38,7 +38,7 @@ html::-webkit-scrollbar {
 /* Any smaller scrolling boxes get a thin themed scrollbar */
 * {
   scrollbar-width: thin;
-  scrollbar-color: #9333ea transparent;
+  scrollbar-color: var(--color-accent-deep) transparent;
 }
 
 /* Fonts */
@@ -54,11 +54,35 @@ a, button {
   cursor: url(https://cur.cursors-4u.net/symbols/sym-1/sym57.cur), auto !important;
 }
 
+/*
+ * Theme colors
+ * The --color-* variables are set from src/theme/palettes.ts by PaletteProvider;
+ * these defaults (the violet palette) only cover the moment before it runs.
+ */
+
+:root {
+  --color-background: #1a0a2e;
+  --color-background-rgb: 26, 10, 46;
+  --color-accent: #d8b4fe;
+  --color-accent-soft: #c084fc;
+  --color-accent-deep: #9333ea;
+  --color-accent-deep-rgb: 147, 51, 234;
+  --color-glow: #a855f7;
+  --color-glow-rgb: 168, 85, 247;
+  --image-hue-shift: 0deg;
+}
+
+/* Recolors the purple artwork (logo, profile picture) to match the palette */
+.palette-image {
+  filter: hue-rotate(var(--image-hue-shift));
+  transition: filter 0.4s ease;
+}
+
 /* Body */
 
 body {
-  /* Match src/theme/colors.ts Background — royal dark purple */
-  background: #1a0a2e !important;
+  background: var(--color-background) !important;
+  transition: background-color 0.4s ease;
 }
 
   /* Cathode-ray tube monitor scanlines */
@@ -73,8 +97,8 @@ body {
     z-index: 100;
     pointer-events: none;
     background: 
-      linear-gradient(rgba(168, 85, 247, 0.14) 50%, rgba(0, 0, 0, 0.28) 50%), 
-      linear-gradient(90deg, rgba(147, 51, 234, 0.07), rgba(216, 180, 254, 0.045), rgba(124, 58, 237, 0.07));
+      linear-gradient(rgba(var(--color-glow-rgb), 0.14) 50%, rgba(0, 0, 0, 0.28) 50%),
+      linear-gradient(90deg, rgba(var(--color-accent-deep-rgb), 0.07), rgba(var(--color-glow-rgb), 0.045), rgba(var(--color-accent-deep-rgb), 0.07));
     background-size: 
       100% 2px,
       1px 100%;
@@ -93,7 +117,7 @@ body {
     opacity: 0;
     z-index: 100;
     pointer-events: none;
-    background: rgba(26, 10, 46, 0.14);
+    background: rgba(var(--color-background-rgb), 0.14);
     animation: flicker 0.15s infinite;
   }
 
@@ -142,7 +166,7 @@ body {
   margin: 0;
   font-family: 'press-start', monospace;
   font-weight: normal;
-  color: #d8b4fe;
+  color: var(--color-accent);
   text-transform: none;
   animation: home-glitch-chroma 4s ease-in-out infinite,
     home-glitch-skew 5s 4s infinite;
@@ -164,18 +188,18 @@ body {
   90%,
   100% {
     text-shadow:
-      -3px 0 #9333ea,
-      3px 0 #c084fc;
+      -3px 0 var(--color-accent-deep),
+      3px 0 var(--color-accent-soft);
   }
   92% {
     text-shadow:
-      -6px 0 #9333ea,
-      5px 0 #c084fc;
+      -6px 0 var(--color-accent-deep),
+      5px 0 var(--color-accent-soft);
   }
   94% {
     text-shadow:
-      -2px 0 #a855f7,
-      2px 0 #e9d5ff;
+      -2px 0 var(--color-glow),
+      2px 0 var(--color-accent);
   }
 }
 
