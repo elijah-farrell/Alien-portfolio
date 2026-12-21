@@ -1,0 +1,62 @@
+[
+	{
+		"title": "Web Development",
+		"icon": "web",
+		"description": "Fast, mobile-friendly websites for small businesses and personal brands, built to be easy to update.",
+		"features": [
+			"Custom design",
+			"Hosting & domain setup",
+			"Ongoing updates"
+		]
+	},
+	{
+		"title": "IT Support",
+		"icon": "support",
+		"description": "Help with the everyday tech problems that slow you down, in person or remotely.",
+		"features": [
+			"Troubleshooting & repairs",
+			"Software installs & updates",
+			"Remote help sessions"
+		]
+	},
+	{
+		"title": "Network Setup",
+		"icon": "network",
+		"description": "Reliable Wi-Fi and wired networks for homes and small offices.",
+		"features": [
+			"Router & mesh Wi-Fi",
+			"Dead-zone fixes",
+			"Printer & device sharing"
+		]
+	},
+	{
+		"title": "Cloud & Backups",
+		"icon": "cloud",
+		"description": "Keep your files safe and reachable from anywhere.",
+		"features": [
+			"Google Workspace & Microsoft 365",
+			"Automatic backups",
+			"Data migration"
+		]
+	},
+	{
+		"title": "Security Checkups",
+		"icon": "security",
+		"description": "Find and fix weak spots before they turn into problems.",
+		"features": [
+			"Password manager & 2FA setup",
+			"Antivirus & updates",
+			"Account cleanup"
+		]
+	},
+	{
+		"title": "Custom Software",
+		"icon": "code",
+		"description": "Small tools and automations that take repetitive work off your plate.",
+		"features": [
+			"Scripts & automations",
+			"Spreadsheet tools",
+			"App integrations"
+		]
+	}
+]

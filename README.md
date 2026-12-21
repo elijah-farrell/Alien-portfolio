@@ -5,7 +5,7 @@
 </div>
 
 ## Description
-A retro, sci-fi themed portfolio website template for showcasing your education, experience, projects, skills, and resume. All personal content lives in a few JSON files, so you can make it your own without touching the components.
+A retro, sci-fi themed portfolio website template for freelancers and small businesses: a home page, services, projects, an about page with your skills, and a contact page. All personal content lives in a few JSON files, so you can make it your own without touching the components.
 
 ## Style
 The scanlines and flickering provide the illusion that the website is being displayed on a retro cathode-ray tube monitor. The royal purple, violet, black, and white palette is influenced by the appearances of many command lines. The font, transitions, and animations are meant to convey a style akin to that of a video game; the background particles liven the video game style by achieving an outer space effect.
@@ -27,18 +27,17 @@ To create a production build in `build/`, run `npm run build`.
 ## Making it yours
 | What | Where |
 | --- | --- |
-| Name, bio, contact links | `src/db/about.json` (the name is also used on the home page, navbar, and footer) |
-| Education | `src/db/education.json` |
-| Courses | `src/db/courses.json` |
-| Experience | `src/db/experience.json` |
+| Name, tagline, bio, contact message, contact links | `src/db/about.json` (the name is also used on the home page, navbar, and footer) |
+| Services | `src/db/services.json` |
 | Projects | `src/db/projects.json` |
-| Skills | `src/db/skills.json` |
+| Skills (shown on the About page) | `src/db/skills.json` |
 | Navbar logo | `src/assets/images/logo.png` |
 | Profile picture (About page) | `src/assets/images/alien.png` |
-| Resume | `src/assets/pdfs/resume.pdf` |
 | Browser tab title & description | `public/index.html`, `public/manifest.json` |
 | Navigation links | `src/components/Navbar/routes.json` |
 | Colors | `src/theme/colors.ts` |
+
+Available service icons for `services.json`: `web`, `support`, `network`, `cloud`, `security`, `code`, `devices`, `data`, `design`, `repair`, `settings`.
 
 Available link icons for `about.json`: `mail`, `github`, `gitlab`, `linkedin`, `instagram`, `soundcloud` (in `src/assets/icons/`).
 

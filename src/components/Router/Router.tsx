@@ -1,33 +1,41 @@
-import React from 'react';
-import { HashRouter, Routes, Route } from 'react-router-dom';
+import React, { useEffect } from 'react';
+import { HashRouter, Routes, Route, useLocation } from 'react-router-dom';
 import {
 	Navbar,
 	Home,
-	Education,
-	Courses,
-	Experience,
+	Services,
 	Projects,
-	Skills,
-	Resume,
 	About,
+	Contact,
 	NotFound
 } from '../';
+
+/** Start each page at the top instead of keeping the previous page's scroll position */
+const ScrollToTop: React.FC = (): null => {
+	const { pathname } = useLocation();
+
+	useEffect(() => {
+		window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+	}, [pathname]);
+
+	return null;
+};
 
 export const Router: React.FC = (): JSX.Element => {
 	return (
 		<HashRouter>
+			<ScrollToTop />
 			<Navbar />
-			<Routes>
-				<Route path='/' element={<Home />} />
-				<Route path='/education' element={<Education />} />
-				<Route path='/courses' element={<Courses />} />
-				<Route path='/experience' element={<Experience />} />
-				<Route path='/projects' element={<Projects />} />
-				<Route path='/skills' element={<Skills />} />
-				<Route path='/resume' element={<Resume />} />
-				<Route path='/about' element={<About />} />
-				<Route path='*' element={<NotFound />} />
-			</Routes>
+			<main className='page-main'>
+				<Routes>
+					<Route path='/' element={<Home />} />
+					<Route path='/services' element={<Services />} />
+					<Route path='/projects' element={<Projects />} />
+					<Route path='/about' element={<About />} />
+					<Route path='/contact' element={<Contact />} />
+					<Route path='*' element={<NotFound />} />
+				</Routes>
+			</main>
 		</HashRouter>
 	);
 };

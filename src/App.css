@@ -1,13 +1,44 @@
 /* Reset */
 
-html, body, #root, .App {
+html, body {
   height: 100%;
   margin: 0;
   padding: 0;
 }
 
+/* Keeps the footer at the bottom on short pages */
+#root {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.page-main {
+  flex: 1 0 auto;
+}
+
 html {
   overflow-x: hidden;
+}
+
+/* Scrollbar */
+
+/*
+ * The page scrollbar is hidden here and drawn over the content by the ScrollBar component,
+ * so it takes no width and the layout doesn't shift between pages that do and don't scroll.
+ */
+html {
+  scrollbar-width: none;
+}
+
+html::-webkit-scrollbar {
+  display: none;
+}
+
+/* Any smaller scrolling boxes get a thin themed scrollbar */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #9333ea transparent;
 }
 
 /* Fonts */
@@ -98,6 +129,7 @@ body {
   margin: auto;
   width: 100%;
   display: flex;
+  flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;

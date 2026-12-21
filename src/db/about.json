@@ -1,6 +1,8 @@
 {
 	"name": "Your Name",
-	"description": "Write a short introduction here: where you're based, what you studied, and what kind of work you enjoy. Mention the problems you like solving and the skills you've built through school, jobs, or personal projects.\n\nUse a second paragraph to say what opportunities you're looking for and a little about your life outside of work, such as hobbies or interests that show who you are.",
+	"tagline": "IT services & web development",
+	"description": "Write a short introduction here: where you're based, what you do, and who you like working with. Mention the problems you enjoy solving and what clients can expect when they work with you.\n\nUse a second paragraph to share a little about your background and your life outside of work, such as hobbies or interests that show who you are.",
+	"contact": "Have a project in mind or need a hand with your tech? Send me a message and I'll get back to you within a day or two.",
 	"links": [
 		{
 			"title": "E-Mail",

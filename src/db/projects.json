@@ -1,11 +1,11 @@
 [
 	{
 		"title": "Project One",
-		"description": "A short description of what this project does and why you built it.",
-		"bullet-points": [
-			"Language",
-			"Framework",
-			"Tool"
+		"description": "A short description of what this project does, who it was for, and the result.",
+		"tags": [
+			"React",
+			"TypeScript",
+			"Netlify"
 		],
 		"ref": "https://example.com",
 		"ref-label": "Live demo",
@@ -13,22 +13,20 @@
 	},
 	{
 		"title": "Project Two",
-		"description": "A short description of what this project does and why you built it.",
-		"bullet-points": [
-			"Language",
-			"Framework",
-			"Tool"
+		"description": "A short description of what this project does, who it was for, and the result.",
+		"tags": [
+			"Network setup",
+			"Small office"
 		],
 		"ref": "https://example.com",
-		"ref-label": "Live site",
-		"github": "https://github.com/your-username/project-two"
+		"ref-label": "Case study"
 	},
 	{
 		"title": "Project Three",
 		"description": "A project with only a GitHub link (leave out \"ref\" to hide the main link button).",
-		"bullet-points": [
-			"Language",
-			"Framework"
+		"tags": [
+			"Python",
+			"Automation"
 		],
 		"github": "https://github.com/your-username/project-three"
 	}

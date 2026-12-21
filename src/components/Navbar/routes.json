@@ -4,23 +4,19 @@
 		"to": "/"
 	},
 	{
-		"name": "education",
-		"to": "/education"
-	},
-	{
-		"name": "experience",
-		"to": "/experience"
+		"name": "services",
+		"to": "/services"
 	},
 	{
 		"name": "projects",
 		"to": "/projects"
 	},
 	{
-		"name": "skills",
-		"to": "/skills"
-	},
-	{
 		"name": "about",
 		"to": "/about"
+	},
+	{
+		"name": "contact",
+		"to": "/contact"
 	}
 ]

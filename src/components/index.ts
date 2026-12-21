@@ -1,29 +1,25 @@
 import Router from './Router';
 import Navbar from './Navbar';
 import Home from './Home';
-import Education from './Education';
-import Courses from './Courses';
-import Experience from './Experience';
+import Services from './Services';
 import Projects from './Projects';
-import Skills from './Skills';
-import Resume from './Resume';
 import About from './About';
+import Contact from './Contact';
 import NotFound from './404';
 import Footer from './Footer';
 import Particles from './Particles';
+import ScrollBar from './ScrollBar';
 
 export {
 	Router,
 	Navbar,
 	Home,
-	Education,
-	Courses,
-	Experience,
+	Services,
 	Projects,
-	Skills,
-	Resume,
 	About,
+	Contact,
 	NotFound,
 	Footer,
-	Particles
+	Particles,
+	ScrollBar
 };

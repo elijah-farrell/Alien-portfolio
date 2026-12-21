@@ -1,6 +1,25 @@
 import { makeStyles } from '@mui/styles';
 import { colors } from '.';
 
+/** Fills the element with the accent color from left to right on hover */
+const fillOnHover = {
+	backgroundColor: colors.Transparent,
+	backgroundImage: `linear-gradient(${colors.Accent} 0 0)`,
+	backgroundPosition: '0 50%',
+	backgroundSize: '0 100%',
+	backgroundRepeat: 'no-repeat',
+	transition: 'color 0.3s, background-size 0.3s',
+	'&:hover, &:focus-visible': {
+		color: colors.Black,
+		backgroundSize: '100% 100%'
+	},
+	'&:active': {
+		color: colors.Black,
+		backgroundSize: '100% 100%',
+		backgroundImage: `linear-gradient(${colors.AccentDeep} 0 0)`
+	}
+};
+
 export const useStyles: any = makeStyles(() => ({
 
 	/*** Navbar ***/
@@ -19,7 +38,8 @@ export const useStyles: any = makeStyles(() => ({
 		borderColor: colors.Transparent,
 		backgroundColor: colors.Transparent,
 		'&:focus, &:active': {
-			outline: '0 !important'
+			outline: '0 !important',
+			boxShadow: 'none !important'
 		},
 		'& span': {
 			display: 'block !important',
@@ -43,141 +63,129 @@ export const useStyles: any = makeStyles(() => ({
 		}
 	},
 	button: {
+		...fillOnHover,
+		display: 'inline-block',
 		textTransform: 'lowercase',
 		fontFamily: 'press-start !important',
 		fontSize: '1rem',
 		color: colors.Accent,
 		border: 'none',
 		padding: '5px 10px',
-
-		// Animation
-		display: 'inline-block',
-		backgroundColor: colors.Transparent,
-		backgroundImage: `linear-gradient(${colors.Accent} 0 0)`,
-		backgroundPosition: '0 50%',
-		backgroundSize: '0 100%',
-		backgroundRepeat: 'no-repeat',
-		transition: 'color 0.3s, background-size 0.3s',
-		'&:hover': {
+		// Current page
+		'.active > &': {
 			color: colors.Black,
 			backgroundSize: '100% 100%'
-		},
-		'&:active': {
+		}
+	},
+
+	/*** Shared page layout ***/
+
+	page: {
+		width: '100%',
+		maxWidth: '1100px',
+		margin: '0 auto',
+		padding: '0 clamp(1rem, 4vw, 3rem) 3rem',
+		boxSizing: 'border-box'
+	},
+	pageTitle: {
+		color: colors.Accent,
+		fontFamily: 'press-start !important',
+		textAlign: 'center',
+		textTransform: 'lowercase',
+		padding: '30px 0 1rem'
+	},
+	pageIntro: {
+		maxWidth: '640px',
+		margin: '0 auto 2.5rem !important',
+		textAlign: 'center',
+		lineHeight: '1.8 !important'
+	},
+	sectionTitle: {
+		color: colors.Accent,
+		fontFamily: 'press-start !important',
+		fontSize: '1rem !important',
+		textTransform: 'lowercase',
+		textAlign: 'center',
+		margin: '3rem 0 1.5rem !important'
+	},
+	cardGrid: {
+		display: 'grid',
+		gridTemplateColumns: 'repeat(auto-fill, minmax(min(100%, 280px), 1fr))',
+		gap: '1.5rem'
+	},
+	card: {
+		display: 'flex',
+		flexDirection: 'column',
+		gap: '0.75rem',
+		padding: '1.5rem',
+		border: `2px solid ${colors.Accent}`,
+		backgroundColor: colors.Panel,
+		transition: 'transform 0.2s ease-out, box-shadow 0.2s ease, border-color 0.2s ease',
+		'&:hover': {
+			transform: 'translateY(-4px)',
+			borderColor: colors.AccentDeep,
+			boxShadow: `0 0 18px ${colors.AccentGlow}`
+		}
+	},
+	cardIcon: {
+		color: colors.Accent,
+		fontSize: '2.25rem !important'
+	},
+	callToAction: {
+		textAlign: 'center',
+		marginTop: '3.5rem',
+		'& > p': {
+			marginBottom: '1.25rem !important'
+		}
+	},
+	ctaButton: {
+		...fillOnHover,
+		display: 'inline-block',
+		fontFamily: 'press-start',
+		fontSize: '0.85rem',
+		textTransform: 'lowercase',
+		textDecoration: 'none',
+		color: colors.Accent,
+		border: `2px solid ${colors.Accent}`,
+		padding: '0.85rem 1.25rem',
+		'&:hover, &:focus-visible, &:active': {
 			color: colors.Black,
-			backgroundSize: '100% 100%',
-			backgroundImage: `linear-gradient(${colors.AccentDeep} 0 0)`
+			textDecoration: 'none'
 		}
 	},
 
 	/*** Home ***/
 
 	homeContainer: {
-		height: '75vh',
+		minHeight: '75vh',
 		display: 'flex'
 	},
-	homeName: {
-		width: '75vmin !important',
-		margin: 'auto'
+	homeTagline: {
+		margin: '1.5rem 0 2.5rem !important',
+		color: `${colors.White} !important`,
+		lineHeight: '1.8 !important'
+	},
+	homeActions: {
+		display: 'flex',
+		flexWrap: 'wrap',
+		justifyContent: 'center',
+		gap: '1rem'
 	},
 
-	/*** Timeline ***/
+	/*** Cards: items & tags ***/
 
-	timelineTitle: {
-		color: colors.Accent,
-		fontFamily: 'press-start !important',
-		textAlign: 'center',
-		textTransform: 'lowercase',
-		padding: '30px 0'
-	},
-	timeline: {
-		overflow: 'auto',
-		margin: '0 auto',
-		display: 'flex',
-		width: 'fit-content'
-	},
-	timelineFull: {
-		width: '100%',
-		maxWidth: '100%',
-		margin: '0',
-		padding: 0,
-		display: 'block',
-		'& .MuiTimelineItem-root': {
-			width: '100%',
-			minHeight: 'unset',
-			'&::before': {
-				display: 'none'
-			}
-		},
-		'& .MuiTimelineContent-root': {
-			flex: '1 1 auto',
-			maxWidth: 'none',
-			width: '100%',
-			padding: '0 0 1.5rem 1rem'
-		},
-		'& $timelineItem': {
-			width: '100%'
-		},
-		'& $timelineItemContent': {
-			width: '100%',
-			display: 'block'
-		},
-		'& $timelineItemCard': {
-			width: '100%',
-			display: 'block',
-			boxSizing: 'border-box'
-		}
-	},
-	timelineSection: {
-		width: '100%',
-		maxWidth: '100%',
-		boxSizing: 'border-box',
-		padding: '0 clamp(1rem, 4vw, 3rem)'
-	},
-	timelineIntro: {
-		marginBottom: '2vh',
-		textAlign: 'left'
-	},
-	timelineItem: {
-		width: 'fit-content',
-		'&::before': {
-			maxWidth: 0
-		}
-	},
-	timelineDot: {
-		backgroundColor: `${colors.Transparent} !important`,
-		boxShadow: 'none !important'
-	},
-	timelineConnector: {
-		backgroundColor: `${colors.Accent} !important`
-	},
-	timelineIcon: {
-		color: colors.Accent
-	},
-	timelineItemContent: {
-		overflow: 'auto',
-		display: 'flex',
-		width: 'fit-content'
-	},
-	timelineItemCard: {
-		display: 'flex',
-		background: `${colors.Transparent} !important`,
-		border: `2px solid ${colors.Accent}`
-	},
-	itemTimeframe: {
-		fontFamily: 'press-start !important',
-		fontSize: '0.5rem !important',
-		color: colors.White
-	},
 	itemHeader: {
 		fontFamily: 'press-start !important',
 		fontSize: '0.9rem !important',
+		lineHeight: '1.5 !important',
 		color: colors.White
 	},
 	skillTags: {
 		display: 'flex',
 		flexWrap: 'wrap',
 		gap: '0.5rem',
-		marginTop: '0.75rem'
+		marginTop: 'auto',
+		paddingTop: '0.5rem'
 	},
 	skillTag: {
 		display: 'inline-flex',
@@ -189,7 +197,7 @@ export const useStyles: any = makeStyles(() => ({
 		padding: '0.4rem 0.75rem',
 		border: `1px solid ${colors.Accent}`,
 		borderRadius: '4px',
-		backgroundColor: 'rgba(0, 0, 0, 0.25)',
+		backgroundColor: colors.Panel,
 		fontFamily: 'monospace',
 		fontSize: '0.7rem',
 		color: colors.White,
@@ -200,16 +208,15 @@ export const useStyles: any = makeStyles(() => ({
 		transition: 'transform 0.2s ease-out, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease',
 		'&:hover': {
 			borderColor: colors.AccentDeep,
-			backgroundColor: 'rgba(147, 51, 234, 0.2)',
-			boxShadow: '0 0 14px rgba(168, 85, 247, 0.45)'
+			backgroundColor: colors.AccentWash,
+			boxShadow: `0 0 14px ${colors.AccentGlow}`
 		}
 	},
 	projectLinksRow: {
 		display: 'flex',
 		flexDirection: 'row',
 		alignItems: 'center',
-		gap: '0.5rem',
-		margin: '0.5rem 0 0.75rem'
+		gap: '0.5rem'
 	},
 	projectLinkButton: {
 		display: 'inline-flex',
@@ -218,11 +225,11 @@ export const useStyles: any = makeStyles(() => ({
 		padding: '0.3rem 0.55rem',
 		border: `1px solid ${colors.Accent}`,
 		borderRadius: '4px',
-		backgroundColor: 'rgba(0, 0, 0, 0.25)',
+		backgroundColor: colors.Panel,
 		transition: 'background-color 0.2s ease, border-color 0.2s ease',
 		'&:hover': {
-			backgroundColor: 'rgba(173, 255, 47, 0.12)',
-			borderColor: colors.Lime
+			backgroundColor: colors.AccentWash,
+			borderColor: colors.AccentDeep
 		}
 	},
 	projectLinkIconButton: {
@@ -234,11 +241,11 @@ export const useStyles: any = makeStyles(() => ({
 		padding: '0.35rem',
 		border: `1px solid ${colors.Accent}`,
 		borderRadius: '4px',
-		backgroundColor: 'rgba(0, 0, 0, 0.25)',
+		backgroundColor: colors.Panel,
 		transition: 'background-color 0.2s ease, border-color 0.2s ease',
 		'&:hover': {
-			backgroundColor: 'rgba(173, 255, 47, 0.12)',
-			borderColor: colors.Lime
+			backgroundColor: colors.AccentWash,
+			borderColor: colors.AccentDeep
 		}
 	},
 	projectLinkIconMui: {
@@ -260,64 +267,48 @@ export const useStyles: any = makeStyles(() => ({
 		display: 'flex'
 	},
 
-	/*** Courses ***/
-
-	courseContainer: {
-		maxWidth: 'fit-content',
-		maxHeight: '75vh',
-		margin: '0 auto'
-	},
-
-	/*** Resume ***/
-
-	resume: {
-		display: 'flex',
-		justifyContent: 'center'
-	},
-
 	/*** About ***/
 
 	aboutBox: {
 		textAlign: 'center'
 	},
 	avatar: {
-		height: '40vmin !important',
-		width: '40vmin !important',
+		height: 'min(40vmin, 260px) !important',
+		width: 'min(40vmin, 260px) !important',
 		margin: '2.5vh auto'
 	},
-	aboutName: {
-		margin: '2.5vh auto',
-		height: '40px'
-	},
 	aboutDescriptionBox: {
-		display: 'inline-flex',
-		overflowY: 'auto',
-		maxHeight: '35vh',
-		margin: '2.5vh 25vw',
-		padding: '1.5vh 1.5vw',
+		maxWidth: '720px',
+		margin: '0 auto',
+		padding: '1.5rem',
+		textAlign: 'left',
+		whiteSpace: 'pre-line',
+		lineHeight: 1.8,
 		border: `3px solid ${colors.Accent}`,
-		borderRadius: '10px'
+		borderRadius: '10px',
+		backgroundColor: colors.Panel
 	},
-	linksBox: {
+
+	/*** Contact ***/
+
+	linksList: {
 		width: 'fit-content',
-		margin: '0 auto'
+		maxWidth: '100%',
+		margin: '2.5rem auto 0 !important',
+		padding: '0.5rem 1rem !important',
+		border: `3px solid ${colors.Accent}`,
+		borderRadius: '10px',
+		backgroundColor: colors.Panel
 	},
 	linkIcon: {
 		display: 'flex',
 		height: 'inherit',
 		width: 'inherit'
 	},
-	linksList: {
-		overflowY: 'auto',
-		maxHeight: '50vh',
-		border: `3px solid ${colors.Accent}`,
-		borderRadius: '10px'
-	},
 
 	/*** Footer ***/
 
 	footer: {
-		bottom: 0,
 		textAlign: 'center'
 	},
 	copyright: {
@@ -325,6 +316,39 @@ export const useStyles: any = makeStyles(() => ({
 		fontFamily: 'press-start !important',
 		fontSize: '1rem !important',
 		padding: '2.5vh 2.5vw'
+	},
+
+	/*** Overlay scrollbar (drawn over the page, takes no layout width) ***/
+
+	scrollTrack: {
+		position: 'fixed',
+		top: 0,
+		right: 0,
+		bottom: 0,
+		width: '14px',
+		// Below the CRT scanlines (z-index 100) so it gets the same effect; they ignore pointer events
+		zIndex: 99,
+		touchAction: 'none',
+		'&:hover $scrollThumb, &[data-active="true"] $scrollThumb': {
+			opacity: 1
+		},
+		'&:hover $scrollThumb, &[data-dragging="true"] $scrollThumb': {
+			width: '9px',
+			backgroundColor: colors.Accent
+		}
+	},
+	scrollThumb: {
+		position: 'absolute',
+		top: 0,
+		right: '3px',
+		width: '6px',
+		minHeight: '32px',
+		borderRadius: '2px',
+		backgroundColor: colors.AccentDeep,
+		boxShadow: `0 0 10px ${colors.AccentGlow}`,
+		opacity: 0.55,
+		willChange: 'transform',
+		transition: 'opacity 0.3s ease, width 0.15s ease, background-color 0.15s ease'
 	},
 
 	/*** 404 ***/
@@ -366,6 +390,7 @@ export const useStyles: any = makeStyles(() => ({
 	bodyText: {
 		fontFamily: 'press-start !important',
 		fontSize: '0.75rem !important',
+		lineHeight: '1.7 !important',
 		color: colors.White
 	},
 	center: {
@@ -373,7 +398,6 @@ export const useStyles: any = makeStyles(() => ({
 		marginBottom: '3vh'
 	},
 	textButton: {
-		// Animation
 		display: 'inline-block',
 		backgroundColor: colors.Transparent,
 		backgroundImage: `linear-gradient(${colors.Accent} 0 0)`,
